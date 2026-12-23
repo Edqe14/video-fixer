@@ -1,0 +1,16 @@
+node_modules
+dist
+.tanstack
+.output
+.nitro
+.vinxi
+.DS_Store
+*.log
+
+# Uploaded originals and fixed outputs are local-only runtime data.
+storage/
+.env
+.env.local
+
+# Local tool state
+.impeccable/hook.cache.json

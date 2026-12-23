@@ -1,0 +1,73 @@
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@cloudflare/kumo/styles";
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: var(--color-kumo-canvas);
+    color: var(--text-color-kumo-default);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(
+      in oklch,
+      var(--color-kumo-brand) 24%,
+      transparent
+    );
+  }
+}
+
+/* Toasts quote filenames, which can be one long unbroken word. */
+[data-toast-title],
+[data-toast-description] {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * A status change washes the row once. The wash sits on a pseudo-element so it
+ * only animates opacity and stays underneath the row content.
+ */
+.job-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.job-row[data-flash="info"]::before {
+  background-color: var(--color-kumo-info);
+}
+
+.job-row[data-flash="success"]::before {
+  background-color: var(--color-kumo-success);
+}
+
+.job-row[data-flash="danger"]::before {
+  background-color: var(--color-kumo-danger);
+}
+
+.job-row[data-flash]::before {
+  animation: job-flash 1.3s ease-out;
+}
+
+@keyframes job-flash {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-row[data-flash]::before,
+  .skeleton-line::after {
+    animation: none;
+  }
+}
